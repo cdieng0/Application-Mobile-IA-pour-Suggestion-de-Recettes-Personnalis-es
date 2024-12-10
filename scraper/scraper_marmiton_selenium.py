@@ -1,0 +1,135 @@
+import subprocess
+import sys
+import pkg_resources
+
+
+from webdriver_manager.chrome import ChromeDriverManager
+
+required_packages = ["selenium==4.6.0", "webdriver-manager", "pandas"]
+
+def install_packages():
+    """
+    Vérifie si les packages requis sont installés.
+    Si ce n'est pas le cas, ils seront installés automatiquement.
+    """
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "--upgrade", "pip"])
+    # Vérifie les packages installés
+    installed_packages = {pkg.key for pkg in pkg_resources.working_set}
+    
+    # Vérifie les packages manquants
+    missing_packages = [pkg for pkg in required_packages if pkg.split('==')[0] not in installed_packages]
+    
+    if missing_packages:
+        print(f"Installation des dépendances manquantes : {', '.join(missing_packages)}")
+        subprocess.check_call([sys.executable, "-m", "pip", "install", *missing_packages])
+    else:
+        print("Tous les packages nécessaires sont déjà installés.")
+
+# Appel de la fonction pour installer les packages nécessaires
+install_packages()
+
+
+import pandas as pd
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.chrome.options import Options
+from selenium.common.exceptions import NoSuchElementException, WebDriverException
+from webdriver_manager.chrome import ChromeDriverManager
+
+from selenium.webdriver.chrome.service import Service
+
+import time
+
+path_to_web_driver=ChromeDriverManager().install()
+
+chrome_options = Options()
+chrome_options.add_argument("--headless")
+chrome_options.add_argument("--no-sandbox")
+chrome_options.add_argument("--disable-dev-shm-usage")
+
+service = Service(executable_path=path_to_web_driver)
+browser = webdriver.Chrome(service=service, options=chrome_options)
+print("Chromedriver lancé avec succès !")
+
+
+
+
+def scraper(ingredient1: str, ingredient2: str, n: int):
+    """
+    explications
+
+    """
+
+    browser.get("https://www.marmiton.org/")
+    time.sleep(5)
+
+    try:
+        cookies = browser.find_element(By.ID, "didomi-notice-agree-button")
+        cookies.click()
+        time.sleep(2)
+        print("cookies acceptés")
+    except NoSuchElementException:
+        pass
+    # Si le pop-up des cookies apparaît on les accepte (sinon il faudrait s'abonner), sinon on ne 
+    # fait rien
+    # Le temps de 5 secondes donne le temps aux cookies d'apparaître
+
+    recherche = browser.find_element(By.ID, "mrtn-header-search-input")
+    recherche.send_keys(ingredient1 + ingredient2)
+    recherche.send_keys(Keys.RETURN)
+    time.sleep(2)
+
+    recettes = browser.find_elements(By.CSS_SELECTOR, ".recipe-card__title")  # Sélecteur pour les 
+    # titres des recettes
+
+    # Liste des titres des n premières recettes
+    premieres_recettes = [recette.text for recette in recettes[:n]]
+
+    #for i, recette in enumerate(premieres_recettes, start=1):
+        #print(f"{i}. {recette}")
+
+    liens = [lien.get_attribute("href") for lien in browser.find_elements(By.CSS_SELECTOR, ".recipe-card-link")]
+
+    # Liste des n premiers liens correspondnat aux recettes proposées
+    premiers_liens = [lien for lien in liens[:n]]
+
+    #for i, lien in enumerate(premiers_liens, start=1):
+       # print(f"{i}. {lien}")
+
+    dico_recettes = {}
+    for i in range(len(premiers_liens)):
+        lien = premiers_liens[i]  #on prend le i ème lien de la liste de liens
+        browser.get(lien)
+        time.sleep(3)
+        note = browser.find_element(By.CSS_SELECTOR, "span.recipe-header__rating-text")
+        note = note.text
+        nb_personnes = browser.find_element(By.CSS_SELECTOR, "input.recipe-ingredients__qt-counter__value.title-5")
+        nb_personnes = nb_personnes.get_attribute("value")
+        temps = browser.find_element(By.CSS_SELECTOR, "div.recipe-primary__item>span")
+        temps = temps.text
+        liste_ingredients = {}
+        ingredients = browser.find_elements(By.CSS_SELECTOR, "div.card-ingredient")
+        for ingredient in ingredients:
+            ingr_nom = ingredient.get_attribute("data-name")
+            try:
+                quantite = ingredient.find_element(By.CSS_SELECTOR, "span.count").text
+                #print("quantité", quantite)
+            
+            except:
+                quantite = None  #si la quantité n'est pas indiquée, par exemple pour le sel ou le poivre
+
+            try:
+                unite = ingredient.find_element(By.CSS_SELECTOR, "span.unit").text
+                # print("unité", unite)
+            
+            except:
+                unite = None #s'il n'y a pas d'unité, pour les fruits ou légumes par exemple
+
+
+            elements = {"quantité": quantite, "unité": unite}
+            liste_ingredients[ingr_nom] = elements
+
+            dico_recettes[premieres_recettes[i]] = liste_ingredients
+
+    return dico_recettes
