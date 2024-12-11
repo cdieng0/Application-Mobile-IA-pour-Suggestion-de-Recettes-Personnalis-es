@@ -51,12 +51,6 @@ poids_moyens = {
     "banane": 150,
     "ananas": 2000}
 
-# Calories ne figurant pas dans la table ciqual
-calories_moyennes = {
-    "mayonnaise" : 700,
-    "pain" : 265
-}
-
 
 def conversion(ingredient, quantite, unite):
     """
