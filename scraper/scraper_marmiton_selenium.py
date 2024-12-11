@@ -1,23 +1,23 @@
 import subprocess
 import sys
-import pkg_resources
-
-
-from webdriver_manager.chrome import ChromeDriverManager
+from importlib.metadata import distributions
 
 required_packages = ["selenium==4.6.0", "webdriver-manager", "pandas"]
+
 
 def install_packages():
     """
     Vérifie si les packages requis sont installés.
     Si ce n'est pas le cas, ils seront installés automatiquement.
     """
+    # Mise à jour de pip
     subprocess.check_call([sys.executable, "-m", "pip", "install", "--upgrade", "pip"])
-    # Vérifie les packages installés
-    installed_packages = {pkg.key for pkg in pkg_resources.working_set}
+    
+    # Récupère les packages installés
+    installed_packages = {pkg.metadata['Name'].lower() for pkg in distributions()}
     
     # Vérifie les packages manquants
-    missing_packages = [pkg for pkg in required_packages if pkg.split('==')[0] not in installed_packages]
+    missing_packages = [pkg for pkg in required_packages if pkg.split('==')[0].lower() not in installed_packages]
     
     if missing_packages:
         print(f"Installation des dépendances manquantes : {', '.join(missing_packages)}")
@@ -27,7 +27,6 @@ def install_packages():
 
 # Appel de la fonction pour installer les packages nécessaires
 install_packages()
-
 
 import pandas as pd
 from selenium import webdriver
@@ -51,7 +50,6 @@ chrome_options.add_argument("--disable-dev-shm-usage")
 service = Service(executable_path=path_to_web_driver)
 browser = webdriver.Chrome(service=service, options=chrome_options)
 print("Chromedriver lancé avec succès !")
-
 
 
 
@@ -126,10 +124,10 @@ def scraper(ingredient1: str, ingredient2: str, n: int):
             except:
                 unite = None #s'il n'y a pas d'unité, pour les fruits ou légumes par exemple
 
-
             elements = {"quantité": quantite, "unité": unite}
             liste_ingredients[ingr_nom] = elements
 
             dico_recettes[premieres_recettes[i]] = liste_ingredients
 
     return dico_recettes
+
