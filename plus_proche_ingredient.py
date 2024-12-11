@@ -1,6 +1,8 @@
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
+import lecture_ciqual as l
+df_calories, df_svm = l.lecture_excel()
 
 
 def research_plus_proche(mot_cible):
@@ -19,17 +21,14 @@ def research_plus_proche(mot_cible):
     # initialisation du modèle de transformation des ingredients
     model = SentenceTransformer('paraphrase-MiniLM-L6-v2')
     
-    # Dataset
-    data = pd.read_excel("Table Ciqual 2020_FR_2020 07 07.xls")
-    
     # Embeddings pour le dataset
-    data['embedding'] = data['alim_nom_fr'].apply(lambda x: model.encode(x))
+    df_calories['embedding'] = df_calories['Nom'].apply(lambda x: model.encode(x))
     
     # encodage du mot cible pour le modèle
     embedding_cible = model.encode(mot_cible)
     
     # Calcul de similarite cosinus
-    data['similarity'] = data['embedding'].apply(lambda x: cosine_similarity([embedding_cible], [x]).item())
-    meilleur_match = data.loc[data['similarity'].idxmax()]
+    df_calories['similarity'] = df_calories['embedding'].apply(lambda x: cosine_similarity([embedding_cible], [x]).item())
+    meilleur_match = df_calories.loc[df_calories['similarity'].idxmax()]
     
-    print(meilleur_match['alim_nom_fr'], meilleur_match['similarity'])
+    print(meilleur_match['Nom'], meilleur_match['similarity'])
