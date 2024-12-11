@@ -1,4 +1,3 @@
-import pandas as pd
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 import lecture_ciqual as l
