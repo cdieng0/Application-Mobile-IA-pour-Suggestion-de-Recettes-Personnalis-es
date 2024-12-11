@@ -32,3 +32,10 @@ def research_plus_proche(mot_cible):
     meilleur_match = df_calories.loc[df_calories['similarity'].idxmax()]
     
     print(meilleur_match['Nom'], meilleur_match['similarity'])
+
+
+# Pour s'en convaincre
+if __name__=="__main__":
+    ingredient = input("ingrédient : ")
+    resultat = research_plus_proche(ingredient)
+    print(resultat)
