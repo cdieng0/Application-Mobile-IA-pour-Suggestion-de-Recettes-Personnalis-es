@@ -3,7 +3,7 @@ Python pour la Data Science
 
 Vous arrive-t-il d'ouvrir le frigo et de voir les quelques aliments qu'il serait temps d'utiliser mais, faute d'inspiration, vous n'arrivez pas à utiliser?  
 Alors ce projet est fait pour vous!  
-L'objectif est de vous proposer des recettes vous permettant d'utiliser les ingrédients qui traînent dans votre frigo plutôt que des les gâcher. Vous pouvez spécifier un nombre maximum de calories par portion pour que la recette proposée puisse s'intégrer parfaitement dans votre régime alimentaire.
+L'objectif est de vous proposer des recettes vous permettant d'utiliser les ingrédients qui traînent dans votre frigo plutôt que des les gâcher. Le programme vous renverra la recette vous permettant d'utiliser ces ingrédients la moins calorique!
 
 # Etape 1 - Obtention des données
 
@@ -16,3 +16,10 @@ Nous avons importé la bases de données concernant la composition nutritionnell
 Nous avons comparé les sites de recettes français les plus importants afin de choisir le mieux adapté à notre projet. 
 Nous avons donc étudié la structure de Marmiton, Cuisine AZ et 750g.
     Cuisine AZ avait comme avantage de monter à la fois la note, le temps nécessaire, la difficulté, le niveau de prix et les ingrédients nécessaires sur la page de recherche - donc sans avoir à cliquer sur la recette. L'inconvénient de ce site est qu'il semble que lorsque l'on met deux ingrédients dans la barre de recherche, on ne nous propose que des recettes dont le nom contient les deux ingrédients. Cela limite les possibilités; si on cherche carottes+aubergines on ne verra pas la recette de lasagnes aux aubergines même si celle-ci contient des carottes...
+
+Un des premiers obstacles a été les cookies. Le site propose des les accepter ou bien de s'abonner.
+
+Dans le dossier scraper se trouvent deux fichiers:
+    - installation_chrome.ipynb qu'il faut exécuter afin d'installer Chrome ainsi que le webdriver
+    - scraper_marmiton_selenium.py qui contient le scraper
+        - Ce scraper prend en argument deux ingrédients proposés par l'utilisateur ainsi qu'un entier naturel n. 
