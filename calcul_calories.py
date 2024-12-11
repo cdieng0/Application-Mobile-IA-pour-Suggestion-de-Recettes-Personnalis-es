@@ -17,3 +17,23 @@ def calcul_calories(ingredient, poids):
         resultat=selection["Calories"].mean()
     calories=resultat*poids/100
     return(calories)
+
+
+
+
+# Certains ingrédients ne sont pas pris en compte lors du calcul, notamment ceux 
+# pour lesquels la quantite et l'unite ne sont pas spécifiées
+
+import scraper as s
+def proposition_recette(ingredient1, ingredient2, n):
+    """"Retourne n recettes utilisant les ingrédients de la liste ingredient"""
+    
+    recettes = s.scraper(ingredient1, ingredient2, n)
+    proposition = {}
+    for nom,composition in recettes.items():
+        print(composition)
+        calories = calcul_calories_recette(composition)
+        proposition[nom] = calories
+    return proposition
+
+print(proposition_recette('avocat','tomate',3))
