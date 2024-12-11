@@ -1,5 +1,3 @@
-# Poids moyen et calories moyennes
-
 poids_moyens = {
     "piment": 10,
     "jambon": 100,
@@ -60,56 +58,57 @@ calories_moyennes = {
 }
 
 
-
 def conversion(ingredient, quantite, unite):
     """
-    Permet de calculer la quantité en grammes d'un ingrédient dont la quantité est donnée dans une autre unité
+    Permet de calculer la quantité en grammes d'un ingrédient dont la quantité est donnée dans une 
+    autre unité
 
     """
     if unite.strip() == '':
         if ingredient in poids_moyens:
-            quantite = quantite*poids_moyens[ingredient]
             unite = 'g'
-    
+            quantite = quantite * poids_moyens[ingredient]
+        else:
+            unite = 'g'
+            quantite = 0  # s'il n'y a pas d'unité et que l'ingrédient n'est pas un fruit ou un
+            # légume, on peut supposer que c'est un ingrédient en quantité négligeable tel que du 
+            # sel, du poivre ou quelques gouttes de vinaigre
+            # On met alors sa quantité à 0g
+
     if unite in ["pincées", "pincée"]:
         quantite = quantite * 0.4
-        unite = 'g'
         # on considère qu'une pincée correspond à 0,4g
         # les ingrédients mesurés en pincées sont souvent le sel ou le poivre dont la masse par pincée peut être estimée à 0,4g
-        
+        unite = 'g'
 
     if unite in ["cl", "ml"]:
-        facteur = 0 # Facteur de conversion de ml en g
         if ingredient in ["crème", "crème liquide", "lait"]:
-            facteur = 1 
-        if ingredient in ["huile", "huile d'olive", "huile végétale", "huile de colza", "huile de tournesol","mayonnaise"]:
-            facteur = 0.92
-        if facteur > 0:
+            unite = "g"  # on considère qu'un mL correspond à 1g
+        if ingredient in ["huile", "huile d'olive", "huile végétale", "huile de colza", "huile de tournesol", "mayonnaise"]:
             if unite == "ml":
-                quantite = quantite*facteur
+                quantite = quantite*0.92
                 unite = "g"
             if unite == "cl":
-                quantite = quantite*10*facteur
+                quantite = quantite*10*0.92
                 unite = "g"
-
+    
     if unite in ['cuillère à soupe', 'cuillères à soupe']:
-        quantite = quantite * 15 # Une cuillère à soupe contient en moyenne 15g
+        quantite = quantite * 15  # Une cuillère à soupe contient en moyenne 15g
         unite = 'g'
     
-    if unite in ['cuillère à café','cuillères à café']:
-        quantite = quantite * 5 # Une cuillère à café contient en moyenne 5g
+    if unite in ['cuillère à café', 'cuillères à café']:
+        quantite = quantite * 5  # Une cuillère à café contient en moyenne 5g
         unite = 'g'
     
-    if unite in ['gousse']: # Ail
+    if unite in ['gousse']:  # Ail
         quantite = quantite * 6
         unite = 'g'
-    
-    return ingredient,quantite,unite
 
-ingredient = 'oeuf'
-quantite = 3
-unite = ' '
-ingredient,quantite,unite = conversion(ingredient,quantite,unite)
-print(ingredient)
-print(quantite)
-print(unite)
+
+    return ingredient,quantite,unite          
+ 
+
+
+
+
+
