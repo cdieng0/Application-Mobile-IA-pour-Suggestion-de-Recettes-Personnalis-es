@@ -4,6 +4,7 @@ df_calories, df_svm = l.lecture_excel()
 import scraper.scraper_marmiton_selenium as s
 import conversions
 import ingredient_fuzzy
+import pandas as pd
 
 # Calories ne figurant pas dans la table ciqual
 calories_moyennes = {
@@ -13,19 +14,29 @@ calories_moyennes = {
 
 def calcul_calories(ingredient, poids):
     """Renvoie le nombre de calories associé en kcal"""
-    ingredient, note = ingredient_fuzzy.ingredient_le_plus_proche(ingredient)
-    if note > 80:
-        calories_100g = df_calories[df_calories['Nom'] == ingredient]
+    e = 0
+    ingredient2, note = ingredient_fuzzy.ingredient_le_plus_proche(ingredient)
+    print("ingr2", ingredient2, "note", note)
+    if note > 70:
+        df_indexed = df_calories.set_index('Nom')
+        calories_100g = df_indexed['Calories'].get(ingredient2)
+        #calories_100g = df_calories.loc[df_calories['Nom'] == ingredient2, "Calories"].iloc[0]
+        print("calories", calories_100g)
+        print(type(calories_100g))
+        if calories_100g == None:
+            calories_100g = 0
     #selection = df_calories[df_calories['Nom'].str.contains(ingredient, case=False, na=False)]
     #selection = df_calories[df_calories['Nom'] == ingredient]
-    if ingredient in calories_moyennes:
+    elif ingredient in calories_moyennes:
         calories_100g = calories_moyennes[ingredient]
     else:
-        print("Attention, un des ingrédients n'est pas dans la base de données")
+        print("Attention,", ingredient, "n'est pas dans la base de données")
+        e = 1
         calories_100g == 0  # on met à 0 pour pouvoir quand même faire le calcul avec les ingrédients qu'on a
     print("poids", poids)
+    calories_100g = pd.to_numeric(calories_100g, errors='coerce')
     calories = (calories_100g * poids)/100
-    return (calories)
+    return (calories, e)
 
 # Certains ingrédients ne sont pas pris en compte lors du calcul, notamment ceux 
 # pour lesquels la quantite et l'unite ne sont pas spécifiées
@@ -47,7 +58,8 @@ def calcul_calories_recette(recette):
         # poids = float(infos['quantité'])
         # print("poids", poids)
         # print("efkjbf", calcul_calories(ingredient, poids))
-        calories += calcul_calories(ingredient, poids)
+        if poids != 0:
+            calories += calcul_calories(ingredient, poids)
     return calories
 
 def proposition_recette(ingredient1, ingredient2, n):
