@@ -88,10 +88,7 @@ if __name__=="__main__":
 
 
 
-if __name__=="__main__":
-    recette = {'Batavia, crue': {'quantité': '100', 'unité': ''}, 'Figue, crue': {'quantité': '20', 'unité': ''}}
-    resultat = calcul_calories_recette(recette)
-    print(resultat)
+
 
 
 

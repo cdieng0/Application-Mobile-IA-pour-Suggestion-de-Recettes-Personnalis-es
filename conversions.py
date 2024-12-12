@@ -61,7 +61,15 @@ def conversion(ingredient, quantite, unite):
     if unite.strip() == '':
         if ingredient in poids_moyens:
             unite = 'g'
-            quantite = quantite * poids_moyens[ingredient]
+            print("poids moyen de", ingredient, ":", poids_moyens[ingredient])
+            print(type(poids_moyens[ingredient]))
+            print("quantite", quantite)
+            print(type(quantite))
+            quantite = float(quantite)
+            quantite = poids_moyens[ingredient]*quantite
+            
+            
+
         else:
             unite = 'g'
             quantite = 0  # s'il n'y a pas d'unité et que l'ingrédient n'est pas un fruit ou un
@@ -102,7 +110,7 @@ def conversion(ingredient, quantite, unite):
     return ingredient,quantite,unite          
  
 
-
+print(conversion("courgette", 3, ""))
 
 
 

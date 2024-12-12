@@ -41,7 +41,7 @@ def lecture_excel():
 
     # Elimination des plats composés
     df = df[~df["Groupe"].isin(['Entrées Et Plats Composés','Glaces Et Sorbets','Aliments Infantiles'])]
-    df["Calories"] = pd.to_numeric(df["Calories"].str.replace(',', '.', regex=False))
+    df["Calories"] = df["Calories"].str.replace(',', '.', regex=False)
     # Supression des valeurs manquantes
     df_svm = df.replace(to_replace=r'^<.*', value=np.nan, regex=True)
     df_svm = df_svm.dropna()
