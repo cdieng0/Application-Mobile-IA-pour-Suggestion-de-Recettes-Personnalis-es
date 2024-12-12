@@ -1,7 +1,7 @@
 import subprocess
 import sys
 import lecture_ciqual as l
-df_calories, df_svm = l.lecture_excel()
+df_calories, df_svm, df = l.lecture_excel()
 
 #try:
  #   subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-r', 'requirements.txt'])
@@ -23,8 +23,10 @@ def ingredient_le_plus_proche(ingredient):
         float: Le score de similarité entre 0 et 100.
     """
     noms_ingredients = df_calories['Nom'].tolist()
-    noms_ingredients = [nom.lower() for nom in df_calories['Nom'].tolist()]
-    result = process.extractOne(ingredient.lower(), noms_ingredients)
+    #noms_ingredients = [nom.lower() for nom in df_calories['Nom'].tolist()]
+    noms_ingredients = [nom for nom in df_calories['Nom'].tolist()]
+    result = process.extractOne(ingredient, noms_ingredients)
+    #result = process.extractOne(ingredient.lower(), noms_ingredients)
     closest_match, score = result[:2]
     return closest_match, score
 

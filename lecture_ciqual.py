@@ -9,8 +9,7 @@ def lecture_excel():
 
 
     # Sélection des variables : noms, calories, sucres, fibres alimentaires, protéines, gludices, lipides
-    df = df.loc[:,["alim_grp_nom_fr","alim_ssgrp_nom_fr","alim_ssssgrp_nom_fr","alim_nom_fr","Energie, Règlement UE N° 1169/2011 (kcal/100 g)","Sucres (g/100 g)","Fibres alimentaires (g/100 g)","Protéines, N x 6.25 (g/100 g)","Glucides (g/100 g)","Lipides (g/100 g)"]]
-
+    df = df.loc[:,["alim_grp_nom_fr","alim_ssgrp_nom_fr","alim_ssssgrp_nom_fr","alim_nom_fr","Energie, Règlement UE N° 1169/2011 (kcal/100 g)", "Sucres (g/100 g)","Fibres alimentaires (g/100 g)","Protéines, N x 6.25 (g/100 g)","Glucides (g/100 g)","Lipides (g/100 g)"]]
     # Renommer les variables
     df = df.rename(columns={'alim_grp_nom_fr': 'Groupe', 'alim_ssgrp_nom_fr':'Sous-groupe', 'alim_ssssgrp_nom_fr':'Sous-sous-groupe', 'alim_nom_fr':'Nom', 'Energie, Règlement UE N° 1169/2011 (kcal/100 g)': 'Calories', 'Sucres (g/100 g)' : 'Sucres', 'Fibres alimentaires (g/100 g)' : 'Fibres', 'Protéines, N x 6.25 (g/100 g)' : 'Protéines', 'Glucides (g/100 g)' : 'Glucides', 'Lipides (g/100 g)' : 'Lipides'})
 
@@ -42,7 +41,7 @@ def lecture_excel():
 
     # Elimination des plats composés
     df = df[~df["Groupe"].isin(['Entrées Et Plats Composés','Glaces Et Sorbets','Aliments Infantiles'])]
-
+    df["Calories"] = pd.to_numeric(df["Calories"].str.replace(',', '.', regex=False))
     # Supression des valeurs manquantes
     df_svm = df.replace(to_replace=r'^<.*', value=np.nan, regex=True)
     df_svm = df_svm.dropna()
@@ -61,4 +60,4 @@ def lecture_excel():
     df_calories = df_calories[df_calories["Calories"] != 'traces']
     df_calories["Calories"] = pd.to_numeric(df_calories["Calories"].str.replace(',', '.', regex=False))
 
-    return df_calories,df_svm
+    return df_calories,df_svm,df

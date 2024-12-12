@@ -1,6 +1,6 @@
 import pandas as pd
 import lecture_ciqual as l
-df_calories, df_svm = l.lecture_excel()
+df_calories, df_svm, df = l.lecture_excel()
 import scraper.scraper_marmiton_selenium as s
 import conversions
 import ingredient_fuzzy
@@ -14,12 +14,16 @@ calories_moyennes = {
 
 def calcul_calories(ingredient, poids):
     """Renvoie le nombre de calories associé en kcal"""
-    e = 0
     ingredient2, note = ingredient_fuzzy.ingredient_le_plus_proche(ingredient)
     print("ingr2", ingredient2, "note", note)
     if note > 70:
-        df_indexed = df_calories.set_index('Nom')
-        calories_100g = df_indexed['Calories'].get(ingredient2)
+        #df_indexed = df_calories.set_index('Nom')
+        #calories_100g = df_indexed['Calories'].get(ingredient2)
+        #ligne = df_svm[df_svm["Nom"] == ingredient2]
+       # print(ligne)
+        print(type(ingredient2))
+
+        calories_100g = df.loc[df['Nom'] == ingredient2, 'Calories'].iloc[0]
         #calories_100g = df_calories.loc[df_calories['Nom'] == ingredient2, "Calories"].iloc[0]
         print("calories", calories_100g)
         print(type(calories_100g))
@@ -31,12 +35,14 @@ def calcul_calories(ingredient, poids):
         calories_100g = calories_moyennes[ingredient]
     else:
         print("Attention,", ingredient, "n'est pas dans la base de données")
-        e = 1
         calories_100g == 0  # on met à 0 pour pouvoir quand même faire le calcul avec les ingrédients qu'on a
     print("poids", poids)
-    calories_100g = pd.to_numeric(calories_100g, errors='coerce')
+    calories_100g = float(calories_100g)
+    poids = float(poids)
+    print(type(poids))
+    print(type(calories_100g))
     calories = (calories_100g * poids)/100
-    return (calories, e)
+    return (calories)
 
 # Certains ingrédients ne sont pas pris en compte lors du calcul, notamment ceux 
 # pour lesquels la quantite et l'unite ne sont pas spécifiées
