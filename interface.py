@@ -15,6 +15,7 @@ def proposition(ingredient1, ingredient2, n):
     recettes, infos_suppl = s.scraper(ingredient1, ingredient2, n)
     min = 10000
     recette = None
+    #print ("Recherche de la recette la moins calorique")
     for (i,j) in calories_par_personne(ingredient1, ingredient2, n):
         if j < min:
             min = j
@@ -22,4 +23,8 @@ def proposition(ingredient1, ingredient2, n):
     return recette
 
 
-    
+if __name__=="__main__":
+    resultat = proposition("carotte", "courgette", 2)
+    print(resultat)
+
+
