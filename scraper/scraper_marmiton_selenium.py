@@ -2,7 +2,7 @@ import subprocess
 import sys
 from importlib.metadata import distributions
 
-required_packages = ["selenium==4.6.0", "webdriver-manager", "pandas"]
+required_packages = ["selenium==4.6.0", "webdriver-manager", "pandas", "xlrd", "rapidfuzz"]
 
 
 def install_packages():
