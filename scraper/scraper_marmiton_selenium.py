@@ -96,6 +96,7 @@ def scraper(ingredient1: str, ingredient2: str, n: int):
        # print(f"{i}. {lien}")
 
     dico_recettes = {}
+    dico_infos = {}
     for i in range(len(premiers_liens)):
         lien = premiers_liens[i]  #on prend le i ème lien de la liste de liens
         browser.get(lien)
@@ -129,5 +130,11 @@ def scraper(ingredient1: str, ingredient2: str, n: int):
 
             dico_recettes[premieres_recettes[i]] = liste_ingredients
 
-    return dico_recettes
+        elements_bis = {"nombre de personnes": nb_personnes, "temps": temps, , "lien": lien, "note": note}
+        dico_infos[premieres_recettes[i]] = elements_bis
 
+    return dico_recettes, dico_infos
+
+if __name__=="__main__":
+    resultat = scraper("carotte", "courgette", 1)
+    print(resultat)
