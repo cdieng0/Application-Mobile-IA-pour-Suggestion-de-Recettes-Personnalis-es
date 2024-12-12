@@ -3,7 +3,7 @@ import lecture_ciqual as l
 df_calories, df_svm = l.lecture_excel()
 import scraper.scraper_marmiton_selenium as s
 import conversions
-import ingredients_fuzzy
+import ingredient_fuzzy
 
 # Calories ne figurant pas dans la table ciqual
 calories_moyennes = {
@@ -13,7 +13,7 @@ calories_moyennes = {
 
 def calcul_calories(ingredient, poids):
     """Renvoie le nombre de calories associé en kcal"""
-    ingredient, note = ingredients_fuzzy.ingredient_le_plus_proche(ingredient)
+    ingredient, note = ingredient_fuzzy.ingredient_le_plus_proche(ingredient)
     if note > 80:
         calories_100g = df_calories[df_calories['Nom'] == ingredient]
     #selection = df_calories[df_calories['Nom'].str.contains(ingredient, case=False, na=False)]
