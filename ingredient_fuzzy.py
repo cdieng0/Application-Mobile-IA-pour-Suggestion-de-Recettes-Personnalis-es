@@ -3,17 +3,16 @@ import sys
 import lecture_ciqual as l
 df_calories, df_svm = l.lecture_excel()
 
-try:
-    subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-r', 'requirements.txt'])
-    print("packages installés!\n")
-except Exception as e:
-    print(f"Erreur: {e}\n")
+#try:
+ #   subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-r', 'requirements.txt'])
+  #  print("packages installés!\n")
+#except Exception as e:
+#    print(f"Erreur: {e}\n")
 
 import pandas as pd
 from rapidfuzz import process
 
-
-def find_closest_ingredient(ingredient):
+def ingredient_le_plus_proche(ingredient):
     """
     Trouve l'ingrédient le plus proche du mot donné par l'utilisateur.
     Args:
@@ -29,8 +28,10 @@ def find_closest_ingredient(ingredient):
     closest_match, score = result[:2]
     return closest_match, score
 
-
 if __name__=="__main__":
     ingredient = input("ingrédient : ")
     resultat = find_closest_ingredient(ingredient)
     print(resultat)
+
+
+
