@@ -1,6 +1,6 @@
 import subprocess
 import sys
-import lecture_ciqual_bis as l
+import lecture_ciqual as l
 df_calories, df_svm = l.lecture_excel()
 
 try:
