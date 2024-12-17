@@ -76,7 +76,7 @@ def conversion(ingredient, quantite, unite):
             # On met alors sa quantité à 0g
 
     if unite in ["pincées", "pincée"]:
-        quantite = quantite * 0.4
+        quantite = float(quantite) * 0.4
         # on considère qu'une pincée correspond à 0,4g
         # les ingrédients mesurés en pincées sont souvent le sel ou le poivre dont la masse par pincée peut être estimée à 0,4g
         unite = 'g'
@@ -86,22 +86,22 @@ def conversion(ingredient, quantite, unite):
             unite = "g"  # on considère qu'un mL correspond à 1g
         if ingredient in ["huile", "huile d'olive", "huile végétale", "huile de colza", "huile de tournesol", "mayonnaise"]:
             if unite == "ml":
-                quantite = quantite*0.92
+                quantite = float(quantite)*0.92
                 unite = "g"
             if unite == "cl":
-                quantite = quantite*10*0.92
+                quantite = float(quantite)*10*0.92
                 unite = "g"
     
     if unite in ['cuillère à soupe', 'cuillères à soupe']:
-        quantite = quantite * 15  # Une cuillère à soupe contient en moyenne 15g
+        quantite = float(quantite)* 15  # Une cuillère à soupe contient en moyenne 15g
         unite = 'g'
     
     if unite in ['cuillère à café', 'cuillères à café']:
-        quantite = quantite * 5  # Une cuillère à café contient en moyenne 5g
+        quantite = float(quantite) * 5  # Une cuillère à café contient en moyenne 5g
         unite = 'g'
     
     if unite in ['gousse']:  # Ail
-        quantite = quantite * 6
+        quantite = float(quantite) * 6
         unite = 'g'
 
     if unite == 'kg':
