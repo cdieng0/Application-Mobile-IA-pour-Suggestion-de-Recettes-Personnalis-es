@@ -1,4 +1,0 @@
-#fasttext
-xlrd
-openpyxl
-rapidfuzz
