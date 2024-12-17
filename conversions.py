@@ -104,4 +104,12 @@ def conversion(ingredient, quantite, unite):
         quantite = quantite * 6
         unite = 'g'
 
+    if unite == 'kg':
+        quantite = float(quantite)*1000
+        unite = 'g'
+    
+    if unite == 'mg':
+        quantite = float(quantite)/1000
+        unite = 'g'
+
     return ingredient, quantite, unite        
