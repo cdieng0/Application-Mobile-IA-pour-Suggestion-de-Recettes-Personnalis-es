@@ -49,8 +49,7 @@ poids_moyens = {
     "datte": 12,
     "pruneau": 15,
     "banane": 150,
-    "ananas": 2000}
-
+    "ananas": 2000,}
 
 def conversion(ingredient, quantite, unite):
     """
@@ -61,18 +60,17 @@ def conversion(ingredient, quantite, unite):
     if unite.strip() == '':
         if ingredient in poids_moyens:
             unite = 'g'
-            print("poids moyen de", ingredient, ":", poids_moyens[ingredient])
-            print(type(poids_moyens[ingredient]))
-            print("quantite", quantite)
-            print(type(quantite))
-            quantite = float(quantite)
-            quantite = poids_moyens[ingredient]*quantite
+            if quantite == '':
+                quantite = 0
+            else:
+                quantite = float(quantite)
+                quantite = poids_moyens[ingredient]*quantite
             
             
 
         else:
             unite = 'g'
-            quantite = 0  # s'il n'y a pas d'unité et que l'ingrédient n'est pas un fruit ou un
+            quantite = 0   # s'il n'y a pas d'unité et que l'ingrédient n'est pas un fruit ou un
             # légume, on peut supposer que c'est un ingrédient en quantité négligeable tel que du 
             # sel, du poivre ou quelques gouttes de vinaigre
             # On met alors sa quantité à 0g
@@ -106,11 +104,4 @@ def conversion(ingredient, quantite, unite):
         quantite = quantite * 6
         unite = 'g'
 
-
-    return ingredient,quantite,unite          
- 
-
-print(conversion("courgette", 3, ""))
-
-
-
+    return ingredient, quantite, unite        
