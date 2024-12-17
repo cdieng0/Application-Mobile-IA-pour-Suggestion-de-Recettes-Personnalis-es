@@ -49,7 +49,12 @@ poids_moyens = {
     "datte": 12,
     "pruneau": 15,
     "banane": 150,
-    "ananas": 2000,}
+    "ananas": 2000,
+    "mascarpone": 417,
+    "ricotta": 174,
+    "Sucre blanc": 387,
+    "Sucre vanillé": 387,
+    "Sucre roux": 387}
 
 def conversion(ingredient, quantite, unite):
     """

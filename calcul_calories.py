@@ -23,9 +23,6 @@ def calcul_calories(ingredient, poids):
         if calories_100g == None:
             print("!")
             calories_100g = 0
-    elif ingredient == 'sucre vanillé':
-        ingredient = 'sucre'
-        calories_100g = df.loc[df['Nom'] == ingredient, 'Calories'].iloc[0]
     elif ingredient in calories_moyennes:
         calories_100g = calories_moyennes[ingredient]
     else:
