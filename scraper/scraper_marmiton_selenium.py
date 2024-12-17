@@ -4,7 +4,6 @@ from importlib.metadata import distributions
 
 required_packages = ["selenium==4.6.0", "webdriver-manager", "pandas", "xlrd", "rapidfuzz"]
 
-
 def install_packages():
     """
     Vérifie si les packages requis sont installés.
@@ -52,7 +51,6 @@ browser = webdriver.Chrome(service=service, options=chrome_options)
 print("Chromedriver lancé avec succès !")
 
 
-
 def scraper(ingredient1: str, ingredient2: str, n: int):
     """
     explications
@@ -73,6 +71,7 @@ def scraper(ingredient1: str, ingredient2: str, n: int):
     # fait rien
     # Le temps de 5 secondes donne le temps aux cookies d'apparaître
 
+    print("Début de la recherche...")
     recherche = browser.find_element(By.ID, "mrtn-header-search-input")
     recherche.send_keys(ingredient1 + ingredient2)
     recherche.send_keys(Keys.RETURN)
@@ -97,6 +96,7 @@ def scraper(ingredient1: str, ingredient2: str, n: int):
 
     dico_recettes = {}
     dico_infos = {}
+    print("Obtention des informations...")
     for i in range(len(premiers_liens)):
         lien = premiers_liens[i]  # on prend le i ème lien de la liste de liens
         browser.get(lien)
@@ -132,7 +132,7 @@ def scraper(ingredient1: str, ingredient2: str, n: int):
 
         elements_bis = {"nombre de personnes": nb_personnes, "temps": temps, "lien": lien, "note": note}
         dico_infos[premieres_recettes[i]] = elements_bis
-
+    print("Recettes trouvées!")
     return dico_recettes, dico_infos
 
 if __name__=="__main__":
