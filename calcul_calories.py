@@ -19,13 +19,15 @@ def calcul_calories(ingredient, poids):
     ingredient2, note = ingredient_fuzzy.ingredient_le_plus_proche(ingredient)
     if note > 70:
         calories_100g = df.loc[df['Nom'] == ingredient2, 'Calories'].iloc[0]
+        print("cal100g:", calories_100g)
         if calories_100g == None:
+            print("!")
             calories_100g = 0
     elif ingredient in calories_moyennes:
         calories_100g = calories_moyennes[ingredient]
     else:
         print("Attention,", ingredient, "n'est pas dans la base de données")
-        calories_100g == 0  # on met à 0 pour pouvoir quand même faire le calcul avec les ingrédients qu'on a
+        calories_100g = 0  # on met à 0 pour pouvoir quand même faire le calcul avec les ingrédients qu'on a
     calories_100g = float(calories_100g)
     poids = float(poids)
     calories = (calories_100g * poids)/100
