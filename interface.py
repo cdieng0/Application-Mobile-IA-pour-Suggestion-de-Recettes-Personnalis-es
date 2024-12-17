@@ -35,11 +35,11 @@ def proposition(ingredient1, ingredient2, n):
 
 
 if __name__=="__main__":
-    ingredient1 = input("Entrez le premier ingrédient que vous souhaitz utiliser : ")
-    ingredient2 = input("Entrez le deuxième ingrédient que vous souhaitz utiliser : ")
+    ingredient1 = input("Entrez le premier ingrédient que vous souhaitez utiliser : ")
+    ingredient2 = input("Entrez le deuxième ingrédient que vous souhaitez utiliser : ")
     n = input("Parmi combien de recettes voulez-vous qu'on cherche? : ")
 
-    resultat = proposition("carotte", "courgette", 5)
+    resultat = proposition(ingredient1, ingredient2, n)
     print(resultat)
 
 
