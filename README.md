@@ -42,5 +42,9 @@ Ce fichier contient également un dictionnaire 'poids_moyens' contient le poids 
 
 **Recherche de l'ingrédient le plus proche**
 
+Les noms des ingrédients données par Marmiton et ceux donnés par la table Ciqual ne sont pas forcément exactement les mêmes. On trouvera par exemple sur Marmiton 'figue' ou 'betterave' tandis que dans la table Ciqual on ne trouvera que 'figue, crue' ou 'betterave, cuite, épluchée'. IL ne suffit pas seulement de supprimer le texte qui se trouve après la virgule pour retrouver la dénomination de Marmiton puisque parfois le nom de l'ingrédient se trouve parfois au milieu du nom donné par la base de données.
 
+Afin de pouvoir trouver le nombre de calories correspondant à un ingrédient, même s'il n'existe pas exactement sous la même forme que sur Marmiton, on utilise la fonction ingredient_le_plus_proche du fichier ingredient_fuzzy.py qui prend en argument le nom d'un ingrédient et qui renvoie le nom de plus proche dans la base de données ainsi qu'une note entre 0 et 100. Plus cette note est proche de 100, plus le nom de la base de données trouvé est proche du nom donné par Marmiton.
+
+Le package utilisé est rapidfuzz.
 
