@@ -50,7 +50,7 @@ Les noms des ingrédients données par Marmiton et ceux donnés par la table Ciq
 
 Afin de pouvoir trouver le nombre de calories correspondant à un ingrédient, même s'il n'existe pas exactement sous la même forme que sur Marmiton, on utilise la fonction ingredient_le_plus_proche du fichier ingredient_fuzzy.py qui prend en argument le nom d'un ingrédient et qui renvoie le nom de plus proche dans la base de données ainsi qu'une note entre 0 et 100. Plus cette note est proche de 100, plus le nom de la base de données trouvé est proche du nom donné par Marmiton.
 
-Le package utilisé est rapidfuzz.
+Le package utilisé est rapidfuzz. C'est pour nous la solutions la plus rapide et qui ne demande aucun téléchargement.
 
 **Calcul des calories**
 
