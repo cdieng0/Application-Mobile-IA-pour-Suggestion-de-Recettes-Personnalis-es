@@ -15,6 +15,7 @@ calories_moyennes = {
     "sucre blanc": 387,
     "sucre roux": 387,
     "sucre vanillé" : 387,
+    "cassonade" : 387,
     "brocoli": 34, 
     "navet": 21,
     "fromage blanc": 77, 

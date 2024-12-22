@@ -71,8 +71,6 @@ def conversion(ingredient, quantite, unite):
                 quantite = float(quantite)
                 quantite = poids_moyens[ingredient]*quantite
             
-            
-
         else:
             unite = 'g'
             quantite = 0   # s'il n'y a pas d'unité et que l'ingrédient n'est pas un fruit ou un
@@ -85,6 +83,29 @@ def conversion(ingredient, quantite, unite):
         # on considère qu'une pincée correspond à 0,4g
         # les ingrédients mesurés en pincées sont souvent le sel ou le poivre dont la masse par pincée peut être estimée à 0,4g
         unite = 'g'
+
+    if unité in ["tasse", "tasses"]:
+        if ingredient == 'sucre':
+            quantite = 200
+            unite = 'g'            
+        if ingredient == 'farine':
+            quantite = 100
+            unite = 'g'
+        if ingredient == 'framboises':
+            quantite = 120
+            unite = 'g'
+        if ingredient == 'amandes en poudre':
+            quantite = 100
+            unite = 'g'
+        if ingredient == 'beurre':
+            quantite = 225
+            unite = 'g'
+        if ingredient == 'cacao':
+            quantite = 85
+            unite = 'g'
+        if ingredient == 'cassonade':
+            quantite = 200
+            unite = 'g'
 
     if unite in ["cl", "ml"]:
         if ingredient in ["crème", "crème liquide", "lait"]:
