@@ -5,6 +5,8 @@ Vous arrive-t-il d'ouvrir le frigo et de voir les quelques aliments qu'il serait
 Alors ce projet est fait pour vous!  
 L'objectif est de vous proposer des recettes vous permettant d'utiliser les ingrédients qui traînent dans votre frigo plutôt que des les gâcher. Le programme vous renverra la recette vous permettant d'utiliser ces ingrédients la moins calorique!
 
+## Afin de faire fonctionner le programme il suffit d'exécuter le code contenu dans le fichier main.ipynb
+
 # Etape 1 - Obtention des données sur les calories
 
 - **Données Ciqual de l'ANSES** obtenues sur data.gouv.
@@ -39,6 +41,8 @@ en grammes. En effet certains ingrédients peuvent être donnés dans des unité
 C'est la fonction conversion, qui prend en argument un ingrédient, son unité et la quantité correspondante qui se charge de la conversion et renvoie le nom de l'ingrédients, son unité qui devrait alors être 'g' et la quantité correspondante.
 
 Ce fichier contient également un dictionnaire 'poids_moyens' contient le poids moyen de nombreux fruits et légumes. Pour ce type d'ingrédients, les recettes Marmiton n'ont souvent pas d'unité. En effet on verra plutôt une recette qui demande '1 aubergine' plutôt que 'x grammes d'aubergine'. Certes ce dictionnaire est très approximatif mais il reste nécessaire pour calculer le nombre de calories.
+
+Nous avons rencontré beaucoup de difficultés dans cette partie car de nombreuses unités de mesure en volume existent (tasse, cuillère à soupe, pincée, mL) et la conversion en grammes dépend de la masse volumique de l'ingrédient en question.
 
 **Recherche de l'ingrédient le plus proche**
 
