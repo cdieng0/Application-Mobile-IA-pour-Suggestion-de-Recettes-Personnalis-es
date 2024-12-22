@@ -48,3 +48,34 @@ Afin de pouvoir trouver le nombre de calories correspondant à un ingrédient, m
 
 Le package utilisé est rapidfuzz.
 
+**Calcul des calories**
+
+Le fichier calcul_calories.py contient plusieurs fonctions.
+
+- calcul_calories prend en argument un ingrédient et son poids en grammes et renvoie e nombre de calories correspondant au poids donné.
+
+Le seuil d'acceptation choisi pour l'approximation du nom de l'ingrédient donné par ingredient_le_plus_proche est un score de 7O. En effet un score supérieur à 80 est considéré comme une bonne correspondance (la différence entre les deux chaînes de caractère pouvant être une faute de frappe par exemple), et une note entre 60 et 80 est considéré comme étant une moins bonne approximation mais tout de même acceptable.
+Plus le score est élevé, plus le nom proposé est fidèle au nom de l'ingrédient donné par Marmiton. Cependant nous voulons pouvoir calculer les calories pour un grand nombre de recettes. Nous choisissons donc 70 comme seuil afin de ne pas être trop limités par le nom des ingrédients tout en gardant un résultat cohérent.
+Lors de tests effectués, certains noms renvoyés avaient un score entre 70 et 80 et correspondaient tout à fait à l'ingrédient donné par Marmiton, ce qui conforte notre choix d'accepter des scores inférieurs à 80.
+
+Si le score est inférieur à 70, le nombre de calories est mis à 0 pour ne pas empêcher le calcul des calories pour la recette dans sa globalité. Un message est renvoyé à l'utilisateur pour le prévenir que l'ingrédient n'est pas dans la base de données.
+Si ce message apparaît cela veut dire qu'une base de données plus importante serait nécessaire.
+
+- calcul_calories_recette prend en argument une recette, i.e. un dictionnaire, et calcule le nombre de calories pour la recette en faisant appel à calcul_calories.
+
+
+# Etape 4 Proposition de recette
+
+La fonction proposition contenue dans main.ipynb permet de mettre tous les éléments précédents ensemble afin de renvoyer la recette la moins calorique à l'utilisateur qui aura renseigné le nom de deux ingrédients et de n.
+
+proposition renvoie à l'utilisateur la moins calorique des n premières recettes proposées par Marmiton lors de la recherche ingredient1+ingredient2, le nombre de calories par personnes, la note, le temps de préparation ou encore le lien d'accès à la page Marmiton de la recette.
+
+
+# Améliorations possibles
+
+- Le résultat pourrait être amélioré en ayant une base de données encore plus large que celle créée par Ciqual, qui contiendrait les calories correspondant à tous les ingrédients possibles afin de ne pas rencontrer de problèmes lors du calcul des calories et pour obtenir le résultat le plus fiable possible.
+
+- Une amélioration possible pourrait également être de laisser l'utilisateur choisir une fourchette de nombre de calories plutôt que de proposer le nombre de calories. Cela voudrait dire qu'il faudrait étudier un grand nombre de recettes afin d'améliorer les chances de trouver une recette dans cette fourchette. L'utilisateur pourrait aussi choisir d'autres critères tels que la note ou le temps de préparation.
+
+- Notre travail peut être adapté à d'autres calculs; nous aurions pu calculer l'apport en protéines ou en glucides par exemple.
+
