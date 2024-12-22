@@ -74,6 +74,11 @@ La fonction proposition contenue dans main.ipynb permet de mettre tous les élé
 
 proposition renvoie à l'utilisateur la moins calorique des n premières recettes proposées par Marmiton lors de la recherche ingredient1+ingredient2, le nombre de calories par personnes, la note, le temps de préparation ou encore le lien d'accès à la page Marmiton de la recette.
 
+Exemple de retour :
+
+<div align="center">
+  <img src="Image1_recette.png"><br>
+</div>
 
 # Améliorations possibles
 
