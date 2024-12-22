@@ -69,6 +69,9 @@ Si ce message apparaît cela veut dire qu'une base de données plus importante s
 
 - calcul_calories_recette prend en argument une recette, i.e. un dictionnaire, et calcule le nombre de calories pour la recette en faisant appel à calcul_calories.
 
+Malheureusement la base de données Ciqual n'est pas parfaite et pour certains ingrédients, tels que le mascarpone ou le sucre blanc, les calories ne sont pas renseignées. N'ayant pas trouvé de meilleure base de données ou d'une autre base de données fiable pour compléter, nous avons créé un dictionnaire calories_moyennes qui contient les calories trouvées en moyenne dans 100g de l'aliment en question. Ce dictionnaire a été rempli au fur et à mesure selon les besoins lors des tests que nous avons effectués. Nous savons donc bien qu'il manque des données mais il est difficile de renseigner les calories de tous les ingrédients vu la quantité d'ingrédients différents qui existent.
+Une amélioration des données à disposition est donc une piste d'amélioration pour le projet.
+
 
 # Etape 4 Proposition de recette
 
