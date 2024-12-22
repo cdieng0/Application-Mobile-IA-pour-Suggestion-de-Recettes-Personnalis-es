@@ -94,3 +94,12 @@ Exemple de retour :
 
 - Notre travail peut être adapté à d'autres calculs; nous aurions pu calculer l'apport en protéines ou en glucides par exemple.
 
+
+# Conclusion
+
+Notre travail est améliorable sur plusieurs aspects, notamment quant aux données utilisées. AInsi le programme ne fonctionne pas avec tous les ingrédients, i.e. il n'est pas capable de calculer les calories venant de certains ingrédients.
+Aisi il faut être vigilant sur le nombre de calories renvoyées.
+
+Cependant le code fonctionne pour de nombreux ingrédients, notamment les ingrédients les plus classiques que l'utilisateur est susceptible d'avoir à la maison. Malgré un manque de précision qui peut exister à cause de l'insuffisance de données, le résultat renvoyé reste une bonne approximation pour l'utilisateur.
+
+Le code marche mieux avec des recettes salées que sucrées (celles-ci contenant davantage d'ingrédients non compris dans la table Ciqual, tels que la cassonade ou la gélatine en feuilles par exemple)
