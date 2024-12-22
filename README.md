@@ -20,13 +20,15 @@ Nous avons comparé les sites de recettes français les plus importants afin de 
 Nous avons donc étudié la structure de Marmiton, Cuisine AZ et 750g.
     Cuisine AZ avait comme avantage de monter à la fois la note, le temps nécessaire, la difficulté, le niveau de prix et les ingrédients nécessaires sur la page de recherche - donc sans avoir à cliquer sur la recette. L'inconvénient de ce site est qu'il semble que lorsque l'on met deux ingrédients dans la barre de recherche, on ne nous propose que des recettes dont le nom contient les deux ingrédients. Cela limite les possibilités; si on cherche carottes+aubergines on ne verra pas la recette de lasagnes aux aubergines même si celle-ci contient des carottes...
 
-Un des premiers obstacles a été les cookies. Le site propose des les accepter ou bien de s'abonner.
-
 
 Dans le dossier scraper se trouvent deux fichiers:
     - installation_chrome.ipynb qu'il faut exécuter afin d'installer Chrome ainsi que le webdriver (Ce code est également dans le main où vous pourrez l'exécuter directement lors de l'utilisation du programme)
     - scraper_marmiton_selenium.py qui contient le scraper
         - Ce scraper prend en argument deux ingrédients proposés par l'utilisateur ainsi qu'un entier naturel n. Cet entier représente le nombre de recettes étudiées; ainsi plus n est grand, plus le programme étudiera de recettes et donc plus l'utilisateur aura de chance d'obtenir une recette peu caloriques, mais également plus l'exécution sera longue.
+
+Un des premiers obstacles a été les cookies. Le site propose des les accepter ou bien de s'abonner. Le programme que nous avons réalisé cherche les cookies et les accepte s'il les trouve. (Il se peut que le pop up des cookies n'apparaisse pas si l'utilisateur les a récemment acceptées sur son ordinateur)
+
+Un deuxième problème a été l'utilisation de pkg_ressources. Ce package n'est, depuis peu de temps, plus d'actualité. Or c'est ce que nous utilisions à l'origine dans la fonction install_packages qui permet d'importer tous les packages nécessaires si ce n'est pas déjà fait, le code a donc cessé de fonctionner du jour au lendemain. Nous avons donc du trouver une solution et avons choisi d'utiliser subprocess, sys, et distributions de importlib.metdata.
 
 
 # Etape 3: obtention de la recette
@@ -79,6 +81,7 @@ Exemple de retour :
 <div align="center">
   <img src="image.png"><br>
 </div>
+
 
 # Améliorations possibles
 
