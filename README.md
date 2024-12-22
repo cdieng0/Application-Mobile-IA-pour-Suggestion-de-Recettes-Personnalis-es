@@ -98,7 +98,7 @@ Exemple de retour :
 # Conclusion
 
 Notre travail est améliorable sur plusieurs aspects, notamment quant aux données utilisées. AInsi le programme ne fonctionne pas avec tous les ingrédients, i.e. il n'est pas capable de calculer les calories venant de certains ingrédients.
-Aisi il faut être vigilant sur le nombre de calories renvoyées.
+Ainsi il faut être vigilant sur le nombre de calories renvoyées.
 
 Cependant le code fonctionne pour de nombreux ingrédients, notamment les ingrédients les plus classiques que l'utilisateur est susceptible d'avoir à la maison. Malgré un manque de précision qui peut exister à cause de l'insuffisance de données, le résultat renvoyé reste une bonne approximation pour l'utilisateur.
 

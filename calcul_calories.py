@@ -30,7 +30,7 @@ calories_moyennes = {
 
 def calcul_calories(ingredient, poids):
     """
-    Renvoie le nombre de calories associé en kcal
+    Renvoie le nombre de calories associé en kcal correspondant à 'poids' grammes de 'ingredient'
     """
     ingredient2, note = ingredient_fuzzy.ingredient_le_plus_proche(ingredient)
     if note > 70:
