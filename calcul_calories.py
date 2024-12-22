@@ -14,7 +14,16 @@ calories_moyennes = {
     "ricotta": 174,
     "sucre blanc": 387,
     "sucre roux": 387,
-    "sucre vanillé" : 387
+    "sucre vanillé" : 387,
+    "brocoli": 34, 
+    "navet": 21,
+    "fromage blanc": 77, 
+    "miel": 304,
+    "chocolat noir": 572,
+    "chocolat blanc": 539,
+    "chocolat au lait": 545,
+    "spéculoos": 588,
+    "petit-beurre": 440,
 
 }
 
@@ -26,7 +35,10 @@ def calcul_calories(ingredient, poids):
     if note > 70:
         calories_100g = df.loc[df['Nom'] == ingredient2, 'Calories'].iloc[0]
         if calories_100g == None:
-            calories_100g = 0
+            if ingredient in calories_moyennes:
+                calories_100g = calories_moyennes[ingredient]
+            else : 
+                calories_100g = 0 
     elif ingredient in calories_moyennes:
         calories_100g = calories_moyennes[ingredient]
     else:
