@@ -77,7 +77,7 @@ proposition renvoie à l'utilisateur la moins calorique des n premières recette
 Exemple de retour :
 
 <div align="center">
-  <img src="Image1_recette.png"><br>
+  <img src="image.png"><br>
 </div>
 
 # Améliorations possibles
