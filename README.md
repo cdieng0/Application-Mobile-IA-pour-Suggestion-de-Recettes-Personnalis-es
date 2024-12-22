@@ -12,6 +12,8 @@ Nous avons importé la bases de données concernant la composition nutritionnell
 
 
 
+
+
 - **Scrapping sur Marmiton**.
 Nous avons comparé les sites de recettes français les plus importants afin de choisir le mieux adapté à notre projet. 
 Nous avons donc étudié la structure de Marmiton, Cuisine AZ et 750g.
@@ -19,7 +21,10 @@ Nous avons donc étudié la structure de Marmiton, Cuisine AZ et 750g.
 
 Un des premiers obstacles a été les cookies. Le site propose des les accepter ou bien de s'abonner.
 
+
+
 Dans le dossier scraper se trouvent deux fichiers:
-    - installation_chrome.ipynb qu'il faut exécuter afin d'installer Chrome ainsi que le webdriver
+    - installation_chrome.ipynb qu'il faut exécuter afin d'installer Chrome ainsi que le webdriver (Ce code est également dans le main où vous pourrez l'exécuter directement lors de l'utilisation du programme)
     - scraper_marmiton_selenium.py qui contient le scraper
-        - Ce scraper prend en argument deux ingrédients proposés par l'utilisateur ainsi qu'un entier naturel n. 
+        - Ce scraper prend en argument deux ingrédients proposés par l'utilisateur ainsi qu'un entier naturel n. Cet entier représente le nombre de recettes étudiées; ainsi plus n est grand, plus le programme étudiera de recettes et donc plus l'utilisateur aura de chance d'obtenir une recette peu caloriques, mais également plus l'exécution sera longue.
+

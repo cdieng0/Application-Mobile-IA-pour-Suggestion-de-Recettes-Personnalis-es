@@ -53,7 +53,15 @@ print("Chromedriver lancé avec succès !")
 
 def scraper(ingredient1: str, ingredient2: str, n: int):
     """
-    explications
+    Cette fonction prend en argument deux ingrédients et un entier naturel qui représente le
+    nombre de recettes étudiées pour déterminer quelle recette sera renvoyée à l'utilisateur
+
+    Scraper renvoie deux dictionnaires:
+    - le premier contenant les ingrédients, unités et quantités correspondantes pour chacune des n
+    premières recettes trouvées sur le site Marmiton lors de la recherche ingredient1+ingredient2
+    - le deuxième renvoie des informations supplémentaires sur chaque recette : le temps de préparation, 
+    la note obtenue, le nombre de personnes ou encore le lien d'accès à la recette qui seront renvoyés à 
+    l'utilisateur avec la recette choisie
 
     """
 
@@ -83,16 +91,10 @@ def scraper(ingredient1: str, ingredient2: str, n: int):
     # Liste des titres des n premières recettes
     premieres_recettes = [recette.text for recette in recettes[:n]]
 
-    #for i, recette in enumerate(premieres_recettes, start=1):
-        #print(f"{i}. {recette}")
-
     liens = [lien.get_attribute("href") for lien in browser.find_elements(By.CSS_SELECTOR, ".recipe-card-link")]
 
     # Liste des n premiers liens correspondnat aux recettes proposées
     premiers_liens = [lien for lien in liens[:n]]
-
-    #for i, lien in enumerate(premiers_liens, start=1):
-       # print(f"{i}. {lien}")
 
     dico_recettes = {}
     dico_infos = {}
@@ -113,14 +115,12 @@ def scraper(ingredient1: str, ingredient2: str, n: int):
             ingr_nom = ingredient.get_attribute("data-name")
             try:
                 quantite = ingredient.find_element(By.CSS_SELECTOR, "span.count").text
-                #print("quantité", quantite)
             
             except:
                 quantite = None  #si la quantité n'est pas indiquée, par exemple pour le sel ou le poivre
 
             try:
                 unite = ingredient.find_element(By.CSS_SELECTOR, "span.unit").text
-                # print("unité", unite)
             
             except:
                 unite = None #s'il n'y a pas d'unité, pour les fruits ou légumes par exemple
