@@ -6,10 +6,16 @@ import conversions
 import ingredient_fuzzy
 import pandas as pd
 
-# Calories ne figurant pas dans la table Ciqual
+# Calories (pour 100g) ne figurant pas dans la table Ciqual
 calories_moyennes = {
     "mayonnaise" : 700,
-    "pain" : 265
+    "pain" : 265,
+    "mascarpone": 417,
+    "ricotta": 174,
+    "sucre blanc": 387,
+    "sucre roux": 387,
+    "sucre vanillé" : 387
+
 }
 
 def calcul_calories(ingredient, poids):
