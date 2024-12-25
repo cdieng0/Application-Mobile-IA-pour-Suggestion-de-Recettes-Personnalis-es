@@ -84,7 +84,7 @@ def conversion(ingredient, quantite, unite):
         # les ingrédients mesurés en pincées sont souvent le sel ou le poivre dont la masse par pincée peut être estimée à 0,4g
         unite = 'g'
 
-    if unité in ["tasse", "tasses"]:
+    if unite in ["tasse", "tasses"]:
         if ingredient == 'sucre':
             quantite = 200
             unite = 'g'            
