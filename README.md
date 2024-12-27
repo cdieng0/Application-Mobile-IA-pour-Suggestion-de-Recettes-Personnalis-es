@@ -12,6 +12,26 @@ L'objectif est de vous proposer des recettes vous permettant d'utiliser les ingr
 - **Données Ciqual de l'ANSES** obtenues sur data.gouv.
 Nous avons importé la bases de données concernant la composition nutritionnelle de plus de 3000 aliments. Les informations apportées par cette base de données concernent par exemple l'apport calorique, en fibre, sucres, sel ou encore l'apport en différentes vitamines par 100 grammes d'aliment.
 
+L'import et le nettoyage de ces données se fait à l'aide du module lecture_ciqual.py. Ce module contient la fonction lecture_excel() renvoyant trois dataframes df_calories, df_svm et df :
+
+- df : Contient les données des ingrédients uniquement : les plats composés tels que salades composées, crudités, soupes, pizzas, tartes et sandwichs ont été supprimés. Seules les variables quantitatives suivantes ont été conservées : Calories, Protéines et Glucides.
+
+- df_svm : Obtenu après supression des valeurs manquantes et conversion des variables quantitatives en numérique. Ce dataframe permettra d'effectuer les statistiques descriptives.
+
+- df_calories : Restriction de df aux deux colonnes Nom et Calories, ce dataframe permettra de calculer le nombre de calories d'une recette.
+
+Le notebook données.ipynb présente des statistiques descriptives en faisant appel à la fonction lecture_excel du module lecture_ciqual.py. Les principaux résultats obtenus sont les suivants :
+
+- Les groupes ayant le plus d'ingrédients sont 'Viandes, Œufs, Poissons Et Assimilés' et 'Fruits, Légumes, Légumineuses Et Oléagineux'.
+
+- Dans chaque catégorie d'aliments, on observe une plage assez large de valeurs pour les calories.
+
+- Les catégories qui sont en moyenne les plus caloriques sont, sans grande surprise, les matières grasses, huiles & graisses végétales, suivies par d'autres graisses, les graines et les chocolats. Les catégories les moins caloriques en moyenne sont les fruits, les légumes et les mollusques.
+
+- Les produits céréaliers et les produits sucrés sont des catégories d'ingrédients riches en glucides.
+
+- Les viandes, œufs et poissons ont davantage de protéines.
+
 
 # Etape 2: Scraping 
 
@@ -73,7 +93,7 @@ Malheureusement la base de données Ciqual n'est pas parfaite et pour certains i
 Une amélioration des données à disposition est donc une piste d'amélioration pour le projet.
 
 
-# Etape 4 Proposition de recette
+# Etape 4: Proposition de recette
 
 La fonction proposition contenue dans main.ipynb permet de mettre tous les éléments précédents ensemble afin de renvoyer la recette la moins calorique à l'utilisateur qui aura renseigné le nom de deux ingrédients et de n.
 
@@ -85,7 +105,6 @@ Exemple de retour :
   <img src="image.png"><br>
 </div>
 
-
 # Améliorations possibles
 
 - Le résultat pourrait être amélioré en ayant une base de données encore plus large que celle créée par Ciqual, qui contiendrait les calories correspondant à tous les ingrédients possibles afin de ne pas rencontrer de problèmes lors du calcul des calories et pour obtenir le résultat le plus fiable possible.
@@ -93,6 +112,26 @@ Exemple de retour :
 - Une amélioration possible pourrait également être de laisser l'utilisateur choisir une fourchette de nombre de calories plutôt que de proposer le nombre de calories. Cela voudrait dire qu'il faudrait étudier un grand nombre de recettes afin d'améliorer les chances de trouver une recette dans cette fourchette. L'utilisateur pourrait aussi choisir d'autres critères tels que la note ou le temps de préparation.
 
 - Notre travail peut être adapté à d'autres calculs; nous aurions pu calculer l'apport en protéines ou en glucides par exemple.
+
+# Etape 5: (Modélisation) Comment expliquer la popularité d'une recette ?
+
+La partie modélisation est résumée dans le notebook modelisation.ipynb. Le but est d'expliquer la popularité d'une recette, popularité donnée par le nombre de commentaires. Ainsi, nous avons effectué une régression linéaire avec la variable Commentaires pour variable dépendante. Pour inclure les variables catégorielles dans la régression, nous avons utilisé le One-hot encoding.
+
+Pour choisir les variables explicatives, nous avons étudié la corrélation entre les variables : Commentaires, Prix, Difficulte, Nombre_ingr (Nombre d'ingrédients), Minutes (temps de préparation en minutes) et Succès (1 si la note est supérieure à la note médiane). 
+
+Nous observons que la variable Commentaires est négativement corrélée à la difficulté et positivement corrélée au temps de préparation et au succès. Nous régressons Commentaires sur Difficulte, Minutes et Succes.
+
+Les valeurs de Commentaires étant étendues, nous passons à un modèle Log-niveau afin de garantir l'homoscédasticité. La relation entre log(Commentaires) et Minutes semble plutôt quadratique ce qui nous a conduit à inclure un terme quadratique dans le modèle.
+
+Finalement, seulement 14% de la variance est expliquée, le modèle a un faible pouvoir prédictif.
+
+Interprétation des coefficients :
+
+- La réussite d'une recette est associée, en moyenne, à une hausse de 62% des commentaires
+
+- Une recette de difficulé moyenne est associée, en moyenne, à une baisse de 52% des commentaires par rapport à une recette facile
+
+Les recettes plus faciles avec des notes plus élevées sont associées à des recettes plus populaires. Ainsi, une amélioration possible serait de tenir compte du niveau de difficulté et de la note de la recette lors de la sélection des recettes à proposer aux utilisateurs.
 
 
 # Conclusion
